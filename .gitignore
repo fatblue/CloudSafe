@@ -1,0 +1,31 @@
+# Rust
+src-tauri/target/
+*.wasm
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Environment
+.env
+.env.local
+
+# Model files
+model.onnx
+*.onnx
+src-tauri/models/
+
+# Claude memory
+.claude/

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri/permissions/schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for CloudSafe",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:window:allow-create",
+    "core:window:allow-close",
+    "core:window:allow-set-focus",
+    "dialog:default",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "shell:default",
+    "shell:allow-open",
+    {
+      "identifier": "sql:default",
+      "allow": [{ "path": "$APPDATA/cloudsafe/database.sqlite" }]
+    }
+  ]
+}

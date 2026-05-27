@@ -1,0 +1,124 @@
+rules:
+  # ---- Chinese specific ----
+  - id: "cn_id_card"
+    name: "中国身份证号"
+    pattern: '\b[1-9]\d{5}(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dXx]\b'
+    category: "ID_NUMBER"
+    replacement_prefix: "ID"
+  - id: "cn_mobile"
+    name: "中国手机号码"
+    pattern: '\b1[3-9]\d{9}\b'
+    category: "PHONE_NUMBER"
+    replacement_prefix: "PHONE"
+  - id: "cn_landline"
+    name: "中国固定电话"
+    pattern: '\b0\d{2,3}[-\s]?\d{7,8}\b'
+    category: "PHONE_NUMBER"
+    replacement_prefix: "PHONE"
+  - id: "email"
+    name: "电子邮箱"
+    pattern: '\b[\w._%+-]+@[\w.-]+\.\w{2,}\b'
+    category: "EMAIL"
+    replacement_prefix: "EMAIL"
+  - id: "cn_bank_card"
+    name: "银行卡号"
+    pattern: '\b[1-9]\d{12,18}\b'
+    category: "BANK_CARD"
+    replacement_prefix: "BANK"
+  - id: "cn_passport"
+    name: "中国护照号"
+    pattern: '\b[1-9]\d{8}\b'
+    category: "PASSPORT"
+    replacement_prefix: "PASSPORT"
+  - id: "cn_license_plate"
+    name: "车牌号"
+    pattern: '\b[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤川青藏琼宁][A-Z][A-HJ-NP-Z0-9]{4,5}[A-HJ-NP-Z0-9挂学警]\b'
+    category: "LICENSE_PLATE"
+    replacement_prefix: "PLATE"
+  - id: "cn_social_credit"
+    name: "统一社会信用代码"
+    pattern: '\b[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}\b'
+    category: "ID_NUMBER"
+    replacement_prefix: "ID"
+  - id: "cn_driver_license"
+    name: "中国驾驶证号"
+    pattern: '\b[1-9]\d{17}[\dXx]\b'
+    category: "ID_NUMBER"
+    replacement_prefix: "ID"
+
+  # ---- International ----
+  - id: "us_ssn"
+    name: "美国社会安全号"
+    pattern: '\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b'
+    category: "ID_NUMBER"
+    replacement_prefix: "ID"
+  - id: "credit_card"
+    name: "信用卡号"
+    pattern: '\b(?:\d{4}[-\s]?){3}\d{4}\b'
+    category: "BANK_CARD"
+    replacement_prefix: "CARD"
+  - id: "intl_phone"
+    name: "国际电话号码"
+    pattern: '\b\+?\d{1,3}[-\s]?\d{4,14}(?:[-\s]?\d{1,5})?\b'
+    category: "PHONE_NUMBER"
+    replacement_prefix: "PHONE"
+
+  # ---- Network ----
+  - id: "ip_address"
+    name: "IP 地址"
+    pattern: '\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b'
+    category: "IP_ADDRESS"
+    replacement_prefix: "IP"
+  - id: "mac_address"
+    name: "MAC 地址"
+    pattern: '\b([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b'
+    category: "IP_ADDRESS"
+    replacement_prefix: "MAC"
+  - id: "url"
+    name: "网址"
+    pattern: "https?://[^\\s\"'<>]+"
+    category: "URL"
+    replacement_prefix: "URL"
+
+  # ---- Location ----
+  - id: "cn_address"
+    name: "中国地址"
+    pattern: '[一-鿿]{2,}(?:省|市|区|县|镇|乡|村|路|街|道|巷|号|弄|栋|单元|室|层)'
+    category: "ADDRESS"
+    replacement_prefix: "ADDR"
+  - id: "coordinates"
+    name: "经纬度坐标"
+    pattern: '\b-?\d{1,3}\.\d{4,},\s*-?\d{1,3}\.\d{4,}\b'
+    category: "LOCATION"
+    replacement_prefix: "LOC"
+
+  # ---- Names and personal ----
+  - id: "chinese_name"
+    name: "中文姓名"
+    pattern: '[一-鿿]{2,4}(?:先生|女士|小姐|同志|老师|医生|律师|经理|同学|局长|主任)'
+    category: "PERSON"
+    replacement_prefix: "PERSON"
+  - id: "date_of_birth"
+    name: "出生日期"
+    pattern: '\b(?:19|20)\d{2}[-/年](?:0?[1-9]|1[0-2])[-/月](?:0?[1-9]|[12]\d|3[01])[日]?\b'
+    category: "DATE_OF_BIRTH"
+    replacement_prefix: "DOB"
+
+  # ---- Organization ----
+  - id: "org_name"
+    name: "组织机构"
+    pattern: '[一-鿿]{2,}(?:有限公司|有限责任公司|股份有限公司|集团|委员会|局|院|所|中心|银行|保险|证券|基金|协会|公会|工会|社|厂)'
+    category: "ORGANIZATION"
+    replacement_prefix: "ORG"
+
+  # ---- Other sensitive data ----
+  - id: "wechat_id"
+    name: "微信号"
+    pattern: '\b(?:微信号?|微信)[：:]\s*[a-zA-Z][a-zA-Z0-9_-]{5,19}\b'
+    category: "CUSTOM"
+    replacement_prefix: "WX"
+  - id: "qq_number"
+    name: "QQ 号"
+    pattern: '\b[1-9]\d{4,11}\b'
+    category: "CUSTOM"
+    replacement_prefix: "QQ"
